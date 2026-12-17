@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#650d20">
+<title>Velora House | المتجر الرسمي</title>
+<style>
+:root{--wine:#650d20;--wine2:#851b32;--ivory:#f7f0e5;--cream:#fffaf2;--gold:#c6a15b;--ink:#302522;--muted:#806f68}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:var(--wine);color:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5;box-shadow:0 3px 16px #28000b22}
+.brand{font-family:Georgia,serif;font-size:clamp(22px,4vw,32px);letter-spacing:1px;color:#f6e8c9}.brand small{display:block;font:11px Tahoma;letter-spacing:3px;text-align:center;color:#d9bd83;margin-top:3px}
+nav{display:flex;gap:16px;align-items:center}nav a{color:#fff;text-decoration:none;font-size:14px}.cartbtn,.primary{border:0;border-radius:30px;background:var(--gold);color:#321d14;padding:11px 18px;font-weight:bold;cursor:pointer}
+.hero{padding:70px 7%;background:linear-gradient(115deg,#4b0717ee,#76142bee),radial-gradient(circle at 80% 20%,#c6a15b55,transparent 40%);color:white;text-align:center}
+.hero .eyebrow{color:#e3c98f;letter-spacing:3px;font-size:12px}.hero h1{font:clamp(34px,7vw,60px) Georgia,serif;margin:16px 0}.hero p{color:#f3e8dd;line-height:1.9;margin:0 auto 25px;max-width:570px}
+.hero a{display:inline-block;text-decoration:none;background:var(--gold);color:#321d14;padding:13px 28px;border-radius:30px;font-weight:bold}
+.trust{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;padding:17px;background:#eee2d0;color:var(--wine);font-size:13px}
+section{padding:48px 6%}.section-head{text-align:center;margin-bottom:27px}.section-head span{color:#a17c3c;font-size:12px;letter-spacing:2px}.section-head h2{color:var(--wine);font:30px Georgia,serif;margin:8px 0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;max-width:1100px;margin:auto}
+.product{background:var(--cream);border:1px solid #e8dac5;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px #3b1b1010}
+.photo{height:220px;background:linear-gradient(135deg,#eadcc8,#f9f4eb);display:grid;place-items:center;color:#9a826c;font-size:13px}
+.photo img{width:100%;height:100%;object-fit:cover}.details{padding:16px}.details h3{margin:0 0 8px;color:var(--wine);font-size:17px}.price{font-weight:bold;color:#9a7133;margin:0 0 13px}.add{width:100%;padding:11px;border:1px solid var(--wine);border-radius:25px;background:transparent;color:var(--wine);font-weight:bold;cursor:pointer}.add:hover{background:var(--wine);color:white}
+.empty{text-align:center;color:var(--muted);grid-column:1/-1;padding:30px;background:#fffaf2;border-radius:12px}
+.about{background:#efe3d2;text-align:center;line-height:2;color:#59463e}.about p{max-width:650px;margin:10px auto}
+footer{background:#3e0714;color:#f6e8d0;text-align:center;padding:27px 15px;font-size:13px;line-height:2}
+.overlay{display:none;position:fixed;inset:0;background:#17050bd9;z-index:10;align-items:center;justify-content:center;padding:15px}.overlay.open{display:flex}.modal{background:var(--cream);width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:22px}
+.modal-top{display:flex;justify-content:space-between;align-items:center}.modal h2{color:var(--wine);margin:0 0 15px}.close{border:0;background:#eee0d5;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
+.cartline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eadfce}.cartline button{border:0;background:none;color:#a22;cursor:pointer}
+form{display:grid;gap:10px;margin-top:17px}label{font-size:13px;color:#624d43}input,select,textarea{width:100%;padding:12px;border:1px solid #ddcdb8;border-radius:9px;background:white;font:14px Tahoma}
+.total{background:#f1e5d4;padding:13px;border-radius:9px;line-height:2;margin-top:12px}.submit{background:var(--wine);color:white;border:0;border-radius:25px;padding:14px;font-weight:bold;cursor:pointer}
+.note{font-size:12px;color:#8a756b;line-height:1.7}
+@media(max-width:600px){nav a{display:none}.hero{padding:55px 6%}section{padding:38px 5%}.photo{height:190px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Velora House<small>TIMELESS ELEGANCE</small></div>
+  <nav><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">من نحن</a><button class="cartbtn" onclick="openCart()">السلة (<span id="count">0</span>)</button></nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="eyebrow">WELCOME TO VELORA HOUSE</div>
+  <h1>أناقة تليق بكِ</h1>
+  <p>اكتشفي تشكيلتنا واختاري القطع المفضلة لديكِ. تسوّقي بسهولة، وادفعي عند الاستلام.</p>
+  <a href="#products">تصفحي المنتجات</a>
+</section>
+<div class="trust"><span>✦ الدفع عند الاستلام</span><span>✦ شحن لجميع محافظات مصر</span><span>✦ أناقة في كل تفصيلة</span></div>
+<section id="products">
+  <div class="section-head"><span>OUR COLLECTION</span><h2>منتجاتنا</h2><p class="note">سيتم إضافة المنتجات والصور والأسعار هنا لاحقًا.</p></div>
+  <div class="products" id="productGrid"></div>
+</section>
+<section class="about" id="about"><div class="section-head"><span>OUR STORY</span><h2>Velora House</h2></div><p>مرحبًا بكِ في Velora House. نؤمن أن الأناقة تكمن في التفاصيل، ونسعى لتقديم تجربة تسوق سهلة ومميزة.</p></section>
+</main>
+<footer>Velora House © <span id="year"></span><br>الدفع نقدًا عند الاستلام | الشحن لجميع محافظات مصر</footer>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+<div class="modal">
+ <div class="modal-top"><h2>سلة المشتريات</h2><button class="close" onclick="closeCart()">×</button></div>
+ <div id="cartItems"></div>
+ <div class="total" id="totals">السلة فارغة</div>
+ <form id="checkout" onsubmit="sendOrder(event)">
+  <h2 style="font-size:19px;margin:8px 0 0">بيانات التوصيل</h2>
+  <label>الاسم بالكامل<input id="customerName" required autocomplete="name"></label>
+  <label>رقم الهاتف<input id="phone" required inputmode="tel" autocomplete="tel"></label>
+  <label>المحافظة<select id="governorate" required><option value="">اختاري المحافظة</option></select></label>
+  <label>العنوان بالتفصيل<textarea id="address" rows="2" required></textarea></label>
+  <label>ملاحظات (اختياري)<textarea id="notes" rows="2"></textarea></label>
+  <p class="note">الدفع عند الاستلام. سيتم إرسال تفاصيل الطلب عبر واتساب لتأكيده.</p>
+  <button class="submit" type="submit">إرسال الطلب عبر واتساب</button>
+ </form>
+</div></div>
+<script>
+// أضيفي المنتجات هنا لاحقًا: name, price, image (رابط الصورة). اتركي image فارغًا إذا لم تتوفر صورة.
+const products = [
+  // مثال: {id:1, name:"اسم المنتج", price:250, image:"images/product-1.jpg"}
+];
+
+// اكتبي رقم واتساب المتجر بصيغة دولية دون + أو مسافات، مثال مصر: 201XXXXXXXXX
+const WHATSAPP_NUMBER = "201000000000";
+
+// عدّلي مصاريف الشحن لكل محافظة بالجنيه. القيم الحالية صفر مؤقتًا حتى تضعي الأسعار.
+const shippingRates = {
+"القاهرة":0,"الجيزة":0,"الإسكندرية":0,"القليوبية":0,"المنوفية":0,"الغربية":0,"الشرقية":0,
+"الدقهلية":0,"البحيرة":0,"كفر الشيخ":0,"دمياط":0,"بورسعيد":0,"الإسماعيلية":0,"السويس":0,
+"شمال سيناء":0,"جنوب سيناء":0,"بني سويف":0,"الفيوم":0,"المنيا":0,"أسيوط":0,"سوهاج":0,
+"قنا":0,"الأقصر":0,"أسوان":0,"البحر الأحمر":0,"الوادي الجديد":0,"مطروح":0
+};
+const governorates=Object.keys(shippingRates);
+let cart=[];
+const money=n=>new Intl.NumberFormat('ar-EG').format(n)+" ج.م";
+function renderProducts(){
+ const grid=document.getElementById('productGrid');
+ if(!products.length){grid.innerHTML='<div class="empty">قريبًا… سيتم عرض المنتجات الجديدة هنا ✦</div>';return;}
+ grid.innerHTML=products.map(p=>`<article class="product"><div class="photo">${p.image?`<img src="${p.image}" alt="${p.name}">`:'صورة المنتج'}</div><div class="details"><h3>${p.name}</h3><p class="price">${money(p.price)}</p><button class="add" onclick="addToCart(${p.id})">أضيفي إلى السلة</button></div></article>`).join('');
+}
+function addToCart(id){let p=products.find(x=>x.id===id);if(!p)return;let row=cart.find(x=>x.id===id);row?row.qty++:cart.push({...p,qty:1});updateCart();}
+function removeItem(id){cart=cart.filter(x=>x.id!==id);updateCart();}
+function updateCart(){
+ document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);
+ document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>`<div class="cartline"><span>${x.name} × ${x.qty}</span><span>${money(x.price*x.qty)} <button onclick="removeItem(${x.id})">حذف</button></span></div>`).join(''):'<p class="note">لم تضيفي منتجات بعد.</p>';
+ updateTotals();
+}
+function updateTotals(){
+ let subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0),gov=document.getElementById('governorate').value,ship=gov?shippingRates[gov]:0;
+ document.getElementById('totals').innerHTML=`قيمة المنتجات: <b>${money(subtotal)}</b><br>الشحن: <b>${gov?money(ship):'اختاري المحافظة لحساب الشحن'}</b><br>الإجمالي: <b>${money(subtotal+ship)}</b>`;
+}
+function openCart(){document.getElementById('cartOverlay').classList.add('open');updateCart();}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');}
+function sendOrder(e){
+ e.preventDefault();if(!cart.length){alert('السلة فارغة. أضيفي منتجًا أولًا.');return;}
+ if(WHATSAPP_NUMBER==="201000000000"){alert('قبل استقبال الطلبات، ضعي رقم واتساب المتجر الصحيح داخل ملف الموقع.');return;}
+ const name=document.getElementById('customerName').value,phone=document.getElementById('phone').value,gov=document.getElementById('governorate').value,address=document.getElementById('address').value,notes=document.getElementById('notes').value;
+ const subtotal=cart.reduce((s,x)=>s+x.price*x.qty,0),ship=shippingRates[gov],total=subtotal+ship;
+ const lines=cart.map(x=>`- ${x.name} × ${x.qty}: ${x.price*x.qty} جنيه`).join('\n');
+ const msg=`طلب جديد من Velora House\nالاسم: ${name}\nالهاتف: ${phone}\nالمحافظة: ${gov}\nالعنوان: ${address}\nالمنتجات:\n${lines}\nقيمة المنتجات: ${subtotal} جنيه\nالشحن: ${ship} جنيه\nالإجمالي عند الاستلام: ${total} جنيه\nملاحظات: ${notes||'لا يوجد'}`;
+ window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+document.getElementById('year').textContent=new Date().getFullYear();
+const sel=document.getElementById('governorate');governorates.forEach(g=>{let o=document.createElement('option');o.value=g;o.textContent=g;sel.appendChild(o);});sel.addEventListener('change',updateTotals);
+renderProducts();updateCart();
+</script>
+</body></html>
